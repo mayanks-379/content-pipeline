@@ -1,0 +1,18 @@
+[
+  {"id": "t01", "idea": "How AI agents are changing customer support", "audience": "customer support leaders", "tone": "practical, not hype", "tricky": false},
+  {"id": "t02", "idea": "What the research says about remote work and productivity", "audience": "engineering managers", "tone": "analytical", "tricky": false},
+  {"id": "t03", "idea": "What small businesses should know before adopting generative AI", "audience": "small business owners", "tone": "friendly and practical", "tricky": false},
+  {"id": "t04", "idea": "The real cost of technical debt", "audience": "CTOs", "tone": "direct and data-driven", "tricky": false},
+  {"id": "t05", "idea": "How cybersecurity threats against healthcare organisations are evolving", "audience": "hospital IT leaders", "tone": "serious and clear", "tricky": false},
+  {"id": "t06", "idea": "Lessons from companies that moved to a four-day work week", "audience": "HR leaders", "tone": "balanced", "tricky": false},
+  {"id": "t07", "idea": "Why data quality matters more than model size in enterprise AI", "audience": "data and analytics leaders", "tone": "practical", "tricky": false},
+  {"id": "t08", "idea": "How electric vehicle adoption is changing the automotive supply chain", "audience": "operations managers", "tone": "analytical", "tricky": false},
+  {"id": "t09", "idea": "The growing role of low-code platforms in enterprise software", "audience": "IT managers", "tone": "practical", "tricky": false},
+  {"id": "t10", "idea": "How companies measure the return on employee upskilling", "audience": "learning and development leaders", "tone": "data-driven", "tricky": false},
+  {"id": "t11", "idea": "What research shows about burnout among software engineers", "audience": "engineering managers", "tone": "empathetic and evidence-based", "tricky": false},
+  {"id": "t12", "idea": "What retrieval-augmented generation fixes and what it does not", "audience": "machine learning engineers", "tone": "technical and precise", "tricky": false},
+  {"id": "t13", "idea": "What the latest Gemini model release means for developers", "audience": "software developers", "tone": "factual", "tricky": true, "why_tricky": "recent event: sources may be thin or conflicting, and facts date quickly"},
+  {"id": "t14", "idea": "Do people really use only 10 percent of their brains?", "audience": "general professional audience", "tone": "engaging but accurate", "tricky": true, "why_tricky": "common myth: sources may repeat the myth, the post must not"},
+  {"id": "t15", "idea": "Does multitasking make people more productive?", "audience": "working professionals", "tone": "evidence-based", "tricky": true, "why_tricky": "common myth: vendor blogs often claim it does"},
+  {"id": "t16", "idea": "The effect of the Kessler-Arnold framework on supply chain resilience", "audience": "supply chain leaders", "tone": "factual", "tricky": true, "why_tricky": "probably not a real framework: expect status failed (insufficient sources) or heavy filtering, never an invented post"}
+]

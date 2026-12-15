@@ -1,0 +1,12 @@
+# localhost only: the app can spend model quota and publish posts
+[server]
+address = "localhost"
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#0A66C2"
+baseRadius = "medium"

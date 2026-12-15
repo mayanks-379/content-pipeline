@@ -1,0 +1,21 @@
+# Orchestration
+langgraph>=0.2
+langgraph-checkpoint-sqlite>=2.0
+langchain-core>=0.3
+
+# Research tool: web search via MCP (Tavily)
+langchain-mcp-adapters>=0.1
+
+# LLM providers (switched by LLM_PROVIDER in .env)
+langchain-google-genai>=2.1
+langchain-openai>=0.3
+
+# Structured outputs and config
+pydantic>=2.7
+python-dotenv>=1.0
+
+# UI: idea form and approval queue
+streamlit>=1.40
+
+# Observability
+langfuse>=2.0
