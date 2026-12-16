@@ -1,9 +1,9 @@
 """Streamlit UI. Run with: streamlit run app.py"""
-import getpass
 
 import streamlit as st
 
-from src.approval import all_runs, decide, get_run, open_graph, open_stub_graph, start_run
+from src.approval import (all_runs, decide, default_approver, get_run, open_graph, open_stub_graph,
+                          start_run)
 
 st.set_page_config(page_title="Content pipeline", page_icon="📝", layout="wide")
 
@@ -80,14 +80,14 @@ def open_in_queue(tid: str) -> None:
 
 
 st.sidebar.title("📝 Content pipeline")
-st.sidebar.caption("Fact-checked LinkedIn posts. Nothing is published without your approval.")
+st.sidebar.caption("Fact-checked LinkedIn posts. You approve each one, then post it yourself.")
 page = st.sidebar.radio("Page", list(PAGES), format_func=PAGES.get, key="page", label_visibility="collapsed")
 st.sidebar.divider()
 stub = st.sidebar.toggle("Stub mode (no LLM calls)", key="stub",
                          help="Stub agents and a separate test database: free, for trying the buttons.")
 if stub:
     st.sidebar.warning("Stub mode is on: posts are placeholders.")
-approver = st.sidebar.text_input("Approver name", value=getpass.getuser(), key="approver")
+approver = st.sidebar.text_input("Approver name", value=default_approver(), key="approver")
 graph = get_graph(stub)
 waiting_count = st.sidebar.empty()  # filled at the end so it includes this run's decision
 
@@ -100,9 +100,14 @@ def render_post(v: dict, tid: str, actions: bool) -> str:
             # new key per rejection, otherwise the box keeps the old draft
             text = st.text_area("Post (you can edit it before approving)", value=text, height=440,
                                 key=f"post_{tid}_{v.get('human_round', 0)}")
+    elif v.get("status") == "approved":
+        copy_tab, preview_tab = st.tabs(["📋 Copy", "👀 Preview"])
+        with copy_tab:
+            st.caption("Hover over the post and click the copy icon in its top right corner, then paste it into LinkedIn.")
+            st.code(text, language=None, wrap_lines=True, height=440)
     else:
-        preview_tab, edit_tab = st.tabs(["👀 Preview", "📄 Plain text"])
-        with edit_tab:
+        preview_tab, text_tab = st.tabs(["👀 Preview", "📄 Plain text"])
+        with text_tab:
             st.text_area("Post", value=text, height=440, disabled=True, key=f"view_{tid}")
     with preview_tab:
         with st.container(border=True):
@@ -188,7 +193,7 @@ def render_actions(v: dict, tid: str, edited: str) -> None:
     a, b, c = st.columns(3, gap="large")
     with a, st.container(border=True):
         st.markdown("**✅ Approve**")
-        st.caption("If you edited the post, your version is what gets published.")
+        st.caption("If you edited the post, your version is the one saved. Copy it from History.")
         if st.button("Approve", type="primary", key=f"approve_{tid}", width="stretch"):
             if edited.strip() != (v.get("draft") or "").strip():
                 act(tid, "edit", edited_text=edited)
@@ -222,7 +227,8 @@ def act(tid: str, action: str, **kwargs) -> None:
             st.error(str(err))
             return
     st.session_state["flash"] = (f"Run {tid}: new draft is back in the queue." if r["waiting"]
-                                 else f"Run {tid}: {r['values'].get('status')}.")
+                                 else f"Run {tid}: {r['values'].get('status')}."
+                                 + (" Copy it from History." if r["values"].get("status") == "approved" else ""))
     st.rerun()
 
 

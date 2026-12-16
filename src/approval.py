@@ -5,6 +5,7 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
+from dotenv import load_dotenv
 from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.types import Command, interrupt
@@ -16,6 +17,11 @@ DEFAULT_DB = Path(os.getenv("CHECKPOINT_DB", "data/checkpoints.sqlite"))
 
 # types stored in checkpoints have to be allow-listed
 CHECKPOINT_TYPES = [("src.schemas", name) for name in ("Source", "ClaimCheck", "EditorVerdict", "Issue")]
+
+
+def default_approver() -> str:
+    load_dotenv()
+    return os.getenv("APPROVER_NAME") or getpass.getuser()
 
 
 def human_approval(state: PipelineState) -> dict:
@@ -128,7 +134,7 @@ def pending_runs(graph) -> list[dict]:
 def decide(graph, thread_id: str, action: str, comments: str = "", edited_text: str = "",
            approver: str | None = None, callbacks=None) -> dict:
     decision = ApprovalDecision(action=action, comments=comments, edited_text=edited_text,
-                                approver=approver or getpass.getuser())
+                                approver=approver or default_approver())
     if not get_run(graph, thread_id)["waiting"]:
         raise ValueError(f"Run {thread_id} is not waiting for approval")
     graph.invoke(Command(resume=decision.model_dump()), _config(thread_id, callbacks))

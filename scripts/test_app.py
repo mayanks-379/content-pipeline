@@ -96,8 +96,8 @@ rows = {r["run"]: r for r in at.dataframe[0].value.to_dict("records")}
 check("history statuses: approved, approved, discarded",
       [rows[t]["status"] for t in (t1, t2, t3)] == ["approved", "approved", "discarded"])
 at.selectbox(key="history_pick").set_value(t2).run()
-check("history shows the edited text as the final post",
-      any(ta.value == "My own edited post." for ta in at.text_area))
+check("history offers the edited text to copy",
+      any(c.value == "My own edited post." for c in at.code))
 check("edited approval recorded as 'edit'", "**edit** by" in " ".join(m.value for m in at.markdown))
 check("history is read-only (no action buttons)", not any(b.label == "Approve" for b in at.button))
 no_errors(at, "history")

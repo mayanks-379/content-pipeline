@@ -6,7 +6,7 @@ from langchain_core.runnables import RunnableConfig
 from src.config import invoke_resilient
 from src.state import PipelineState
 
-PROMPT_VERSION = "writer-v6"
+PROMPT_VERSION = "writer-v7"
 
 SYSTEM_PROMPT = """You write LinkedIn posts for a professional audience.
 
@@ -25,9 +25,11 @@ HARD RULES (a fact checker will verify every claim against the sources):
 - Every factual sentence must come from one fact. If the facts do not support a point, leave it out.
 
 FORMAT:
-- Aim for about 200 words before the sources line. Use only the 4-5 strongest facts (prefer concrete numbers), NOT all of them. Group facts from the same source into one sentence with a single attribution. Do NOT add sentences that explain what a fact means, why it matters, or what it causes: that is inference, and no source says it.
+- Write 170-230 words before the sources line. A post under 150 words is rejected. Facts are short, so this usually
+  takes 6-9 of them: start with the strongest (prefer concrete numbers) and keep adding until you reach the length.
+  Group facts from the same source into one sentence with a single attribution. Do NOT add sentences that explain what a fact means, why it matters, or what it causes: that is inference, and no source says it.
 - Line 1 is the hook and must be EITHER a short question to the reader OR one attributed fact (the most striking number). Never a statement like "Let's look at what data shows". No clickbait, no emoji.
-- After the hook, go straight to 3-5 key points. No intro, context or transition sentences between them. Use "-" lines only for parallel points such as
+- After the hook, go straight to the key points. No intro, context or transition sentences between them. Use "-" lines only for parallel points such as
   a list of statistics; write the rest as short paragraphs.
 - End with one question or takeaway for the reader.
 - 2-4 relevant hashtags on the last line of the post body.
