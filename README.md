@@ -41,12 +41,10 @@ Needs Python 3.11.
 git clone https://github.com/mayanks-379/content-pipeline.git
 cd content-pipeline
 python -m venv .venv
-.venv\Scripts\activate            # macOS/Linux: source .venv/bin/activate
+.venv\Scripts\activate           
 pip install -r requirements.txt
-copy .env.example .env            # macOS/Linux: cp .env.example .env
 ```
 
-Fill in `.env`:
 
 | Setting | What it is for |
 | --- | --- |
@@ -96,20 +94,6 @@ python -m eval.evaluate                 # run what is left; safe to stop and res
 python -m eval.evaluate --summary       # print the score table
 ```
 
-### Results so far
-
-5 of the 16 ideas have been run. None of the difficult four is among them.
-
-| Idea | Quality (1-5) | Rewrites |
-| --- | --- | --- |
-| AI agents in customer support | 4.2 | 0 |
-| Remote work and productivity | 4.0 | 2 |
-| Generative AI for small businesses | 3.2 | 1 |
-| Cost of technical debt | 4.6 | 1 |
-| Healthcare cybersecurity threats | 4.0 | 0 |
-| **Average** | **4.0** | **0.8** |
-
-All five finished without escalating, and passed the length, hashtag and formatting rules.
 
 Quality is scored by an LLM judge on hook, clarity, information density, actionability and tone. The fact checker found no unsupported claims in the final drafts, but a draft has to get past that checker to finish, so this is not an independent measure of accuracy.
 
